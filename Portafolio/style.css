@@ -1,0 +1,136 @@
+
+
+/* 1. Reset y Variables (para cambiar colores fácil) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --fondo: #121212;
+    --tarjetas: #1e1e1e;
+    --texto: #e0e0e0;
+    --acento: #007bff; /* Azul moderno */
+    --gris-suave: #888;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--fondo);
+    color: var(--texto);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* 2. Header y Navegación */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 10%;
+    background: rgba(18, 18, 18, 0.95);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--acento);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--texto);
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: var(--acento);
+}
+
+/* 3. Contenedor General (Esto arregla que el texto toque los bordes) */
+section {
+    padding: 80px 10%;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: white;
+    border-left: 5px solid var(--acento);
+    padding-left: 15px;
+}
+
+/* 4. Sección Sobre Mí */
+.aboutMe p {
+    max-width: 800px;
+    font-size: 1.1rem;
+    color: var(--gris-suave);
+}
+
+/* 5. Sección Proyectos (Grid) */
+.fotos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* Estilo para cada "bloque" de proyecto */
+.fotos h2 {
+    margin: 15px 0 10px 0;
+    font-size: 1.3rem;
+}
+
+.fotos p {
+    font-size: 0.9rem;
+    color: var(--gris-suave);
+    margin-bottom: 15px;
+}
+
+.fotosPrincipales {
+    width: 100%;
+    height: 250px;
+    object-fit: cover; /* Mantiene la proporción sin estirar */
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+    border: 1px solid #333;
+}
+
+.fotosPrincipales:hover {
+    transform: translateY(-5px);
+    border-color: var(--acento);
+}
+
+/* 6. Sección Contacto (Básica) */
+#contact {
+    text-align: center;
+    background-color: var(--tarjetas);
+}
+
+/* Responsive para celulares */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    section {
+        padding: 50px 5%;
+    }
+}
